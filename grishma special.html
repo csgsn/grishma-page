@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Her — I'm Sorry</title>
+  <style>
+    :root{
+      --bg1:#0f172a; /* deep navy */
+      --bg2:#1e293b; /* slightly lighter */
+      --card:#ffffff;
+      --accent:#ff6b81;
+      --soft:#ffd6e0;
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;color:#0b1220}
+    body{
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,129,0.08), transparent 8%),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(255,182,193,0.04), transparent 10%),
+                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden
+    }
+
+    .card{
+      width:min(880px,94%);
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border-radius:24px;box-shadow:0 20px 50px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      padding:36px;backdrop-filter: blur(6px);position:relative;overflow:hidden
+    }
+
+    h1{
+      font-family: 'Georgia', 'Times New Roman', serif; /* elegant */
+      font-size:48px;margin:0 0 6px 0;color:var(--card);letter-spacing:0.6px;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.03);
+    }
+
+    .scripty{
+      font-family: "Brush Script MT", "Lucida Handwriting", cursive; 
+      font-size:72px;line-height:0.9;margin:-6px 0 6px 0;color:var(--accent);
+      transform:translateY(-2px) rotate(-2deg);
+      filter:drop-shadow(0 10px 20px rgba(255,107,129,0.15));
+    }
+
+    p.lead{color:rgba(255,255,255,0.9);margin:10px 0 22px 0;font-size:18px}
+
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      background:linear-gradient(180deg,var(--accent),#ff4770);
+      color:white;padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700;box-shadow:0 8px 30px rgba(255,107,129,0.15);
+      transition:transform .18s ease, box-shadow .18s ease
+    }
+    .btn:active{transform:translateY(2px)}
+    .btn.ghost{background:transparent;color:var(--card);border:1px solid rgba(255,255,255,0.08);font-weight:600}
+
+    .note{margin-top:18px;color:rgba(255,255,255,0.7);font-size:14px}
+
+    /* floating hearts */
+    .heart{position:absolute;left:50%;top:38%;width:48px;height:48px;transform-origin:center;opacity:0.12}
+
+    /* animated hearts created with pseudo elements */
+    .hearts-layer{
+      position:absolute;inset:0;pointer-events:none;overflow:hidden
+    }
+    .hearts-layer i{position:absolute;display:block;width:18px;height:18px;background:var(--accent);transform:rotate(45deg);border-radius:4px;opacity:0.9}
+    .hearts-layer i:before,.hearts-layer i:after{content:'';position:absolute;width:18px;height:18px;background:var(--accent);border-radius:50%}
+    .hearts-layer i:before{top:-9px;left:0}
+    .hearts-layer i:after{left:9px;top:0}
+
+    /* different sizes + animations */
+    @keyframes floatUp{0%{transform:translateY(40vh) scale(.6) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(-30vh) scale(1) rotate(20deg);opacity:0}}
+
+    .h1{left:10%;bottom:-10%;animation:floatUp 7s linear infinite}
+    .h2{left:32%;bottom:-8%;animation:floatUp 9s linear .6s infinite}
+    .h3{left:60%;bottom:-12%;animation:floatUp 8s linear .2s infinite}
+    .h4{left:78%;bottom:-6%;animation:floatUp 10s linear .9s infinite}
+
+    /* Confetti canvas */
+    #confetti{position:absolute;inset:0;pointer-events:none}
+
+    /* Modal letter */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(3,7,18,0.6), rgba(3,7,18,0.85));backdrop-filter: blur(6px);opacity:0;visibility:hidden;transition:opacity .25s ease}
+    .modal.show{opacity:1;visibility:visible}
+    .letter{width:min(720px,94%);background:linear-gradient(180deg,#fff,#fff);border-radius:14px;padding:28px;box-shadow:0 30px 80px rgba(2,6,23,0.7);color:#081426}
+    .letter h2{margin:0 0 8px 0;font-family:Georgia,serif}
+    .letter p{line-height:1.6;color:#1b2b3b}
+    .close{background:transparent;border:0;position:absolute;right:18px;top:12px;font-size:22px;color:rgba(255,255,255,0.9);cursor:pointer}
+
+    /* responsive tweaks */
+    @media (max-width:520px){
+      h1{font-size:34px}
+      .scripty{font-size:44px}
+      .card{padding:20px;border-radius:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:18px;">
+      <div style="flex:1">
+        <h1>For my cutie, with all my heart</h1>
+        <div class="scripty">I'm sorry</div>
+        <p class="lead">bachaa i want you to smile every single day no stress on your head i really want you to be happy but i hurt you im sorry please  </p>
+        <div class="cta">
+          <button class="btn" id="openLetter">Open the letter</button>
+          <button class="btn ghost" id="playAgain">Play confetti</button>
+        </div>
+        
+      </div>
+      <div style="width:220px;text-align:center">
+        <!-- stylized heart icon -->
+        <svg viewBox="0 0 24 24" width="170" height="170" fill="none" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#ff9aa2" />
+              <stop offset="1" stop-color="#ff6b81" />
+            </linearGradient>
+          </defs>
+          <path d="M12 21s-7-4.35-9-7.5C-1.1 8.1 4 3 7.5 6.2 9.2 7.7 12 10 12 10s2.8-2.3 4.5-3.8C20 3 25.1 8.1 21 13.5 19 16.65 12 21 12 21z" fill="url(#g)" opacity="0.95"/>
+        </svg>
+      </div>
+    </div>
+    <!-- decorative hearts layer -->
+    <div class="hearts-layer">
+      <i class="h1"></i>
+      <i class="h2"></i>
+      <i class="h3"></i>
+      <i class="h4"></i>
+    </div>
+    <canvas id="confetti"></canvas>
+  </div>
+
+  <!-- modal letter -->
+  <div class="modal" id="modal">
+    <div class="letter" role="dialog" aria-modal="true">
+      <button class="close" id="closeModal">✕</button>
+      <h2>Dear Grishma,</h2>
+      <p>Im sorry jaana i really mess things up im really sorry i cant say things properly sometimes i just say things and you feel judged sachi bachaaa i dont judge you the thing is you really matters to me a lot i loveeeeeeeeeeeeee you please sorry for my mess i will try harder to be better person for you and im really not faking my sorry its real i really hope you understand my feelings  </p>
+      <p style="margin-top:18px">I love youu </p>
+      <p style="font-weight:700;margin-top:6px">— Gautam</p>
+    </div>
+  </div>
+
+  <script>
+    // Confetti simple implementation
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = innerWidth;
+    let H = canvas.height = innerHeight;
+    let pieces = [];
+    const colors = ['#FFD166','#EF476F','#06D6A0','#118AB2','#FFB4A2'];
+
+    function rand(min,max){return Math.random()*(max-min)+min}
+
+    function makePiece(){
+      return {
+        x: rand(W*0.15,W*0.85),
+        y: rand(H*0.4,H*0.7),
+        w: rand(6,14),
+        h: rand(6,10),
+        vx: rand(-0.6,0.6),
+        vy: rand(-6,-2),
+        rot: rand(0,360),
+        vr: rand(-6,6),
+        color: colors[Math.floor(rand(0,colors.length))],
+        life: rand(60,110)
+      }
+    }
+
+    function spawn(n=60){
+      for(let i=0;i<n;i++)pieces.push(makePiece())
+    }
+
+    function update(){
+      ctx.clearRect(0,0,W,H);
+      for(let i=pieces.length-1;i>=0;i--){
+        const p = pieces[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.rot += p.vr; p.life--;
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        ctx.restore();
+        if(p.y>H+50 || p.life<=0) pieces.splice(i,1);
+      }
+      requestAnimationFrame(update);
+    }
+
+    update();
+
+    // UI interactions
+    document.getElementById('openLetter').addEventListener('click',()=>{
+      document.getElementById('modal').classList.add('show');
+      spawn(80);
+    });
+    document.getElementById('closeModal').addEventListener('click',()=>{
+      document.getElementById('modal').classList.remove('show');
+    });
+    document.getElementById('playAgain').addEventListener('click',()=>spawn(80));
+
+    // resize
+    addEventListener('resize',()=>{W=canvas.width=innerWidth;H=canvas.height=innerHeight});
+
+    // gentle auto-play confetti once when page loads
+    window.addEventListener('load',()=>{setTimeout(()=>spawn(40),700)});
+  </script>
+</body>
+</html>
